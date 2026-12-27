@@ -31,11 +31,11 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg">
+    <div className="auth-scene">
+      <div className="card auth-panel w-full max-w-lg">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-vote-500 flex items-center justify-center mx-auto mb-4">
-            <UserPlus size={26} className="text-white" />
+          <div className="auth-icon">
+            <UserPlus size={30} />
           </div>
           <h1 className="font-display text-3xl font-bold text-ink-900 dark:text-paper-50">
             Create your account
@@ -45,42 +45,42 @@ export default function Signup() {
           </p>
         </div>
 
-        <div className="card p-6">
+        <div className="auth-body">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name + Age */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="label">Full Name *</label>
-                <input className="input-field" placeholder="Rahul Sharma" value={form.name} onChange={update('name')} required />
+                <label htmlFor="signup-name" className="label">Full Name *</label>
+                <input id="signup-name" className="input-field" placeholder="Rahul Sharma" value={form.name} onChange={update('name')} required />
               </div>
               <div>
-                <label className="label">Age *</label>
-                <input type="number" className="input-field" placeholder="25" value={form.age} onChange={update('age')} min="18" required />
+                <label htmlFor="signup-age" className="label">Age *</label>
+                <input id="signup-age" type="number" className="input-field" placeholder="25" value={form.age} onChange={update('age')} min="18" required />
               </div>
             </div>
 
             {/* Email + Mobile */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="label">Email</label>
-                <input type="email" className="input-field" placeholder="you@example.com" value={form.email} onChange={update('email')} />
+                <label htmlFor="signup-email" className="label">Email</label>
+                <input id="signup-email" type="email" className="input-field" placeholder="you@example.com" value={form.email} onChange={update('email')} />
               </div>
               <div>
-                <label className="label">Mobile</label>
-                <input type="tel" className="input-field" placeholder="9876543210" value={form.mobile} onChange={update('mobile')} />
+                <label htmlFor="signup-mobile" className="label">Mobile</label>
+                <input id="signup-mobile" type="tel" className="input-field" placeholder="9876543210" value={form.mobile} onChange={update('mobile')} />
               </div>
             </div>
 
             {/* Address */}
             <div>
-              <label className="label">Address *</label>
-              <input className="input-field" placeholder="123, Main Street, Mumbai" value={form.address} onChange={update('address')} required />
+              <label htmlFor="signup-address" className="label">Address *</label>
+              <input id="signup-address" className="input-field" placeholder="123, Main Street, Mumbai" value={form.address} onChange={update('address')} required />
             </div>
 
             {/* Aadhaar */}
             <div>
-              <label className="label">Aadhaar Card Number *</label>
-              <input
+              <label htmlFor="signup-aadharCardNumber" className="label">Aadhaar Card Number *</label>
+              <input id="signup-aadharCardNumber"
                 type="number"
                 className="input-field"
                 placeholder="12-digit Aadhaar number"
@@ -92,9 +92,9 @@ export default function Signup() {
 
             {/* Password */}
             <div>
-              <label className="label">Password *</label>
+              <label htmlFor="signup-password" className="label">Password *</label>
               <div className="relative">
-                <input
+                <input id="signup-password"
                   type={showPw ? 'text' : 'password'}
                   className="input-field pr-11"
                   placeholder="Create a strong password"
@@ -103,7 +103,7 @@ export default function Signup() {
                   required
                 />
                 <button
-                  type="button"
+                  type="button" aria-label={showPw ? "Hide password" : "Show password"}
                   onClick={() => setShowPw((s) => !s)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-900 dark:hover:text-paper-50"
                 >

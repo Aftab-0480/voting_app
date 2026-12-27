@@ -40,7 +40,7 @@ export default function App() {
             </main>
           </div>
           <Toaster
-            position="top-right"
+            position="bottom-center"
             toastOptions={{
               className: 'text-sm font-medium',
               style: { borderRadius: '10px' },

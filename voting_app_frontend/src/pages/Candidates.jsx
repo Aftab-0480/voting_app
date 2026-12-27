@@ -6,8 +6,8 @@ import toast from 'react-hot-toast';
 
 function PartyInitial({ party }) {
   const colors = [
-    'bg-blue-500', 'bg-emerald-500', 'bg-violet-500',
-    'bg-orange-500', 'bg-rose-500', 'bg-teal-500',
+    'bg-[#237A57]', 'bg-[#316656]', 'bg-[#486458]',
+    'bg-[#765F37]', 'bg-[#45635F]', 'bg-[#24625F]',
   ];
   const idx = party.charCodeAt(0) % colors.length;
   return (
@@ -55,6 +55,12 @@ export default function Candidates() {
 
   const isAdmin = user?.role === 'admin';
   const hasVoted = user?.isVoted;
+  // Keep the ballot order independent of vote totals.
+  const displayedCandidates = isAdmin ? candidates : [...candidates].sort((a, b) =>
+    (a.name || a.party).localeCompare(b.name || b.party) ||
+    a.party.localeCompare(b.party) ||
+    String(a._id).localeCompare(String(b._id))
+  );
   const totalVotes = candidates.reduce((s, c) => s + (c.count || 0), 0);
 
   if (loading) {
@@ -69,6 +75,7 @@ export default function Candidates() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       {/* Header */}
       <div className="mb-8">
+        <p className="text-vote-500 font-semibold text-sm mb-2">Welcome, {user?.name}</p>
         <h1 className="font-display text-3xl font-bold text-ink-900 dark:text-paper-50">
           Election Candidates
         </h1>
@@ -97,19 +104,21 @@ export default function Candidates() {
       )}
 
       {/* Stats row */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
+      <div className={`stats grid grid-cols-2 gap-4 mb-8 ${isAdmin ? 'sm:grid-cols-3' : ''}`}>
         <div className="card p-4">
           <p className="text-xs text-ink-500 dark:text-paper-200 font-medium uppercase tracking-wider">Candidates</p>
           <p className="font-display text-2xl font-bold text-ink-900 dark:text-paper-50 mt-1">{candidates.length}</p>
         </div>
-        <div className="card p-4">
-          <p className="text-xs text-ink-500 dark:text-paper-200 font-medium uppercase tracking-wider">Total Votes</p>
-          <p className="font-display text-2xl font-bold text-ink-900 dark:text-paper-50 mt-1">{totalVotes}</p>
-        </div>
-        <div className="card p-4 col-span-2 sm:col-span-1">
+        {isAdmin && (
+          <div className="card p-4">
+            <p className="text-xs text-ink-500 dark:text-paper-200 font-medium uppercase tracking-wider">Total Votes</p>
+            <p className="font-display text-2xl font-bold text-ink-900 dark:text-paper-50 mt-1">{totalVotes}</p>
+          </div>
+        )}
+        <div className={`card p-4 ${isAdmin ? 'col-span-2 sm:col-span-1' : ''}`}>
           <p className="text-xs text-ink-500 dark:text-paper-200 font-medium uppercase tracking-wider">Your Status</p>
           <p className={`font-display text-lg font-bold mt-1 ${hasVoted ? 'text-emerald-500' : 'text-vote-500'}`}>
-            {isAdmin ? 'Admin' : hasVoted ? 'Voted ✓' : 'Not Voted'}
+            {isAdmin ? 'Admin' : hasVoted ? 'Vote Submitted' : 'Not Voted'}
           </p>
         </div>
       </div>
@@ -123,13 +132,13 @@ export default function Candidates() {
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {candidates.map((candidate, i) => {
+          {displayedCandidates.map((candidate, i) => {
             const pct = totalVotes > 0 ? ((candidate.count / totalVotes) * 100).toFixed(1) : 0;
-            const isLeading = i === 0 && candidate.count > 0;
+            const isLeading = isAdmin && i === 0 && candidate.count > 0;
             return (
-              <div key={candidate._id || candidate.party} className={`card p-5 flex flex-col gap-4 relative ${isLeading ? 'ring-2 ring-vote-500' : ''}`}>
+              <div key={candidate._id || candidate.party} className={`card p-6 flex flex-col gap-6 relative ${isLeading ? 'border-vote-500' : ''}`}>
                 {isLeading && (
-                  <span className="absolute top-3 right-3 text-xs bg-vote-500 text-white px-2 py-0.5 rounded-full font-semibold">
+                  <span className="absolute -top-3 right-4 text-xs bg-vote-500 text-white px-2 py-0.5 rounded-full font-semibold">
                     Leading
                   </span>
                 )}
@@ -137,23 +146,25 @@ export default function Candidates() {
                   <PartyInitial party={candidate.party} />
                   <div>
                     <p className="font-display font-bold text-ink-900 dark:text-paper-50">{candidate.name || candidate.party}</p>
-                    <p className="text-sm text-ink-500 dark:text-paper-200">{candidate.party}</p>
+                    <p className="text-sm text-ink-500 dark:text-paper-200">{candidate.party}{candidate.age && <> · Age {candidate.age}</>}</p>
                   </div>
                 </div>
 
                 {/* Vote bar */}
-                <div>
-                  <div className="flex justify-between text-xs text-ink-500 dark:text-paper-200 mb-1.5">
-                    <span>{candidate.count} votes</span>
-                    <span>{pct}%</span>
+                {isAdmin && (
+                  <div>
+                    <div className="flex justify-between text-xs text-ink-500 dark:text-paper-200 mb-1.5">
+                      <span>{candidate.count} votes</span>
+                      <span>{pct}%</span>
+                    </div>
+                    <div className="h-2 bg-paper-100 dark:bg-ink-700 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-vote-500 rounded-full transition-all duration-700"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="h-2 bg-paper-100 dark:bg-ink-700 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-vote-500 rounded-full transition-all duration-700"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
+                )}
 
                 {/* Vote button */}
                 {!isAdmin && !hasVoted && (

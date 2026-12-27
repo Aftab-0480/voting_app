@@ -8,10 +8,11 @@ const EMPTY_FORM = { name: '', party: '', age: '' };
 function Modal({ title, onClose, children }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className="card w-full max-w-md p-6 relative animate-in fade-in zoom-in-95 duration-200">
+      <div className="card max-h-[92dvh] overflow-y-auto w-full max-w-md p-6 relative animate-in fade-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between mb-5">
           <h2 className="font-display text-xl font-bold text-ink-900 dark:text-paper-50">{title}</h2>
           <button
+            aria-label="Close dialog"
             onClick={onClose}
             className="p-1.5 rounded-lg text-ink-500 hover:text-ink-900 dark:hover:text-paper-50 hover:bg-paper-100 dark:hover:bg-ink-700 transition-colors"
           >
@@ -28,28 +29,28 @@ function CandidateForm({ form, onChange, onSubmit, loading, submitLabel }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="label">Candidate Name *</label>
-        <input
+        <label htmlFor="admin-name" className="label">Candidate Name *</label>
+        <input id="admin-name"
           className="input-field"
-          placeholder="e.g. Ehrmantraut Singh"
+          placeholder="Enter candidate name"
           value={form.name}
           onChange={(e) => onChange({ ...form, name: e.target.value })}
           required
         />
       </div>
       <div>
-        <label className="label">Party *</label>
-        <input
+        <label htmlFor="admin-party" className="label">Party *</label>
+        <input id="admin-party"
           className="input-field"
-          placeholder="e.g. Better call party"
+          placeholder="Enter party name"
           value={form.party}
           onChange={(e) => onChange({ ...form, party: e.target.value })}
           required
         />
       </div>
       <div>
-        <label className="label">Age *</label>
-        <input
+        <label htmlFor="admin-age" className="label">Age *</label>
+        <input id="admin-age"
           type="number"
           className="input-field"
           placeholder="e.g. 55"
@@ -154,7 +155,7 @@ export default function Admin() {
   const totalVotes = candidates.reduce((s, c) => s + (c.count || 0), 0);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       {/* Header */}
       <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
         <div className="flex items-center gap-3">
@@ -178,7 +179,7 @@ export default function Admin() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
+      <div className="stats grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
         <div className="card p-4">
           <p className="text-xs text-ink-500 dark:text-paper-200 font-medium uppercase tracking-wider">Candidates</p>
           <p className="font-display text-2xl font-bold text-ink-900 dark:text-paper-50 mt-1">{candidates.length}</p>
@@ -229,16 +230,16 @@ export default function Admin() {
                       key={c._id || c.party}
                       className="border-b border-paper-100 dark:border-ink-700 last:border-0 hover:bg-paper-50 dark:hover:bg-ink-800/40 transition-colors"
                     >
-                      <td className="px-5 py-4 text-ink-500 dark:text-paper-200 font-medium">{i + 1}</td>
-                      <td className="px-5 py-4">
+                      <td data-label="Rank" className="px-5 py-4 text-ink-500 dark:text-paper-200 font-medium">{i + 1}</td>
+                      <td data-label="Name" className="px-5 py-4">
                         <span className="font-semibold text-ink-900 dark:text-paper-50">{c.name || '—'}</span>
                       </td>
-                      <td className="px-5 py-4 text-ink-700 dark:text-paper-100">{c.party}</td>
-                      <td className="px-5 py-4 text-ink-600 dark:text-paper-200">{c.age || '—'}</td>
-                      <td className="px-5 py-4">
+                      <td data-label="Party" className="px-5 py-4 text-ink-700 dark:text-paper-100">{c.party}</td>
+                      <td data-label="Age" className="px-5 py-4 text-ink-600 dark:text-paper-200">{c.age || '—'}</td>
+                      <td data-label="Votes" className="px-5 py-4">
                         <span className="font-bold text-vote-500">{c.count}</span>
                       </td>
-                      <td className="px-5 py-4">
+                      <td data-label="Share" className="px-5 py-4">
                         <div className="flex items-center gap-2">
                           <div className="w-16 h-1.5 bg-paper-100 dark:bg-ink-700 rounded-full overflow-hidden">
                             <div className="h-full bg-vote-500 rounded-full" style={{ width: `${pct}%` }} />
@@ -246,7 +247,7 @@ export default function Admin() {
                           <span className="text-xs text-ink-500 dark:text-paper-200">{pct}%</span>
                         </div>
                       </td>
-                      <td className="px-5 py-4">
+                      <td data-label="Actions" className="px-5 py-4">
                         <div className="flex items-center gap-1.5 justify-end">
                           <button
                             onClick={() => openEdit(c)}

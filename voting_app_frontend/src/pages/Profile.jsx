@@ -142,9 +142,9 @@ export default function Profile() {
           </p>
           <form onSubmit={handlePasswordChange} className="space-y-4">
             <div>
-              <label className="label">Current Password</label>
+              <label htmlFor="profile-currentPassword" className="label">Current Password</label>
               <div className="relative">
-                <input
+                <input id="profile-currentPassword"
                   type={showCurrent ? 'text' : 'password'}
                   className="input-field pr-11"
                   placeholder="Enter current password"
@@ -153,7 +153,7 @@ export default function Profile() {
                   required
                 />
                 <button
-                  type="button"
+                  type="button" aria-label={showCurrent ? "Hide password" : "Show password"}
                   onClick={() => setShowCurrent((s) => !s)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-900 dark:hover:text-paper-50"
                 >
@@ -163,9 +163,9 @@ export default function Profile() {
             </div>
 
             <div>
-              <label className="label">New Password</label>
+              <label htmlFor="profile-newPassword" className="label">New Password</label>
               <div className="relative">
-                <input
+                <input id="profile-newPassword"
                   type={showNew ? 'text' : 'password'}
                   className="input-field pr-11"
                   placeholder="Enter new password"
@@ -174,7 +174,7 @@ export default function Profile() {
                   required
                 />
                 <button
-                  type="button"
+                  type="button" aria-label={showNew ? "Hide password" : "Show password"}
                   onClick={() => setShowNew((s) => !s)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-900 dark:hover:text-paper-50"
                 >
@@ -184,8 +184,8 @@ export default function Profile() {
             </div>
 
             <div>
-              <label className="label">Confirm New Password</label>
-              <input
+              <label htmlFor="profile-confirm" className="label">Confirm New Password</label>
+              <input id="profile-confirm"
                 type="password"
                 className="input-field"
                 placeholder="Re-enter new password"

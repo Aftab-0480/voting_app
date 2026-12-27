@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Vote, Eye, EyeOff } from 'lucide-react';
+import { Vote, IdCard, LockKeyhole, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function Login() {
@@ -26,49 +26,53 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
+    <div className="auth-scene">
+      <div className="card auth-panel w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-vote-500 flex items-center justify-center mx-auto mb-4">
-            <Vote size={26} className="text-white" />
+          <div className="auth-icon">
+            <Vote size={30} />
           </div>
           <h1 className="font-display text-3xl font-bold text-ink-900 dark:text-paper-50">
-            Log in to vote
+            Welcome back
           </h1>
           <p className="text-ink-500 dark:text-paper-200 mt-2 text-sm">
-            Use your Aadhaar number to access your ballot
+            Log in to CastVote to access your ballot.
           </p>
         </div>
 
         {/* Form */}
-        <div className="card p-6 space-y-5">
+        <div className="auth-body space-y-5">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="label">Aadhaar Card Number</label>
-              <input
-                type="number"
-                className="input-field"
-                placeholder="Enter 12-digit Aadhaar number"
-                value={form.aadharCardNumber}
-                onChange={(e) => setForm({ ...form, aadharCardNumber: e.target.value })}
-                required
-              />
+              <label htmlFor="login-aadharCardNumber" className="label">Aadhaar Card Number</label>
+              <div className="relative">
+                <IdCard className="field-icon" size={19} />
+                <input id="login-aadharCardNumber"
+                  type="number"
+                  className="input-field pl-11"
+                  placeholder="12-digit Aadhaar number"
+                  value={form.aadharCardNumber}
+                  onChange={(e) => setForm({ ...form, aadharCardNumber: e.target.value })}
+                  required
+                />
+              </div>
             </div>
 
             <div>
-              <label className="label">Password</label>
+              <label htmlFor="login-password" className="label">Password</label>
               <div className="relative">
-                <input
+                <LockKeyhole className="field-icon" size={18} />
+                <input id="login-password"
                   type={showPw ? 'text' : 'password'}
-                  className="input-field pr-11"
+                  className="input-field pl-11 pr-11"
                   placeholder="Enter your password"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   required
                 />
                 <button
-                  type="button"
+                  type="button" aria-label={showPw ? "Hide password" : "Show password"}
                   onClick={() => setShowPw((s) => !s)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-900 dark:hover:text-paper-50"
                 >
@@ -84,12 +88,12 @@ export default function Login() {
                   Logging in…
                 </span>
               ) : (
-                'Log In'
+                <>Log in <ArrowRight size={18} /></>
               )}
             </button>
           </form>
 
-          <p className="text-center text-sm text-ink-500 dark:text-paper-200">
+          <p className="auth-footer text-center text-sm text-ink-500 dark:text-paper-200">
             Don't have an account?{' '}
             <Link to="/signup" className="text-vote-500 hover:text-vote-600 font-semibold">
               Sign up

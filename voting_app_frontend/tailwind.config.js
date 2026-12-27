@@ -8,29 +8,29 @@ export default {
   extend: {
     fontFamily: {
       sans: ['Inter', 'system-ui', 'sans-serif'],
-      display: ['Sora', 'sans-serif'],
+      display: ['Inter', 'system-ui', 'sans-serif'],
     },
     colors: {
       ink: {
-        900: '#0D1117',
-        800: '#161B22',
-        700: '#21262D',
-        600: '#30363D',
-        500: '#484F58',
+        900: '#102D25',
+        800: '#183C32',
+        700: '#25493F',
+        600: '#36564C',
+        500: '#586C62',
       },
       paper: {
-        50: '#F6F8FA',
-        100: '#EAEEF2',
-        200: '#D0D7DE',
+        50: '#FAF8F2',
+        100: '#E9F1E9',
+        200: '#DCE5DC',
       },
       vote: {
-        500: '#1D6FE8',
-        600: '#1558C0',
-        400: '#4A90F5',
+        500: '#237A57',
+        600: '#195D43',
+        400: '#A8C3AE',
       },
       accent: {
-        500: '#F0883E',
-        400: '#F5A461',
+        500: '#906019',
+        400: '#D99A32',
       }
     },
   },
